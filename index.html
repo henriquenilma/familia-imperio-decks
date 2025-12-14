@@ -1,0 +1,173 @@
+index.html<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Família Império • Gerador de Deck</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, #0b0b0b, #1a1300);
+    color: #f5d27a;
+    text-align: center;
+}
+
+header {
+    padding: 20px;
+    border-bottom: 2px solid #d4af37;
+}
+
+h1 {
+    margin: 0;
+    color: #d4af37;
+}
+
+.container {
+    padding: 20px;
+}
+
+select, button {
+    padding: 12px;
+    font-size: 16px;
+    margin: 10px;
+    border-radius: 6px;
+    border: none;
+}
+
+select {
+    width: 260px;
+}
+
+button {
+    background: #d4af37;
+    color: #000;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #f5d27a;
+}
+
+.deck {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.card {
+    margin: 6px;
+}
+
+.card img {
+    width: 80px;
+}
+
+footer {
+    margin-top: 30px;
+    font-size: 14px;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Família Império</h1>
+    <p>Gerador Oficial de Decks</p>
+</header>
+
+<div class="container">
+
+    <select id="cartaBase">
+        <option value="">Escolha uma carta base</option>
+        <option value="26000004">P.E.K.K.A</option>
+        <option value="26000012">Balão</option>
+        <option value="26000009">Gigante</option>
+        <option value="26000007">Golem</option>
+        <option value="26000040">Spark</option>
+    </select>
+
+    <br>
+    <button onclick="gerarDeck()">Gerar Deck</button>
+
+    <div class="deck" id="deck"></div>
+
+    <br>
+    <button onclick="copiarDeck()">Copiar Deck para o Clash Royale</button>
+
+</div>
+
+<footer>
+    © Família Império • Versão Premium
+</footer>
+
+<script>
+const cartas = [
+ {id:26000004, img:"pekka.png"},
+ {id:26000012, img:"balloon.png"},
+ {id:26000007, img:"golem.png"},
+ {id:26000009, img:"giant.png"},
+ {id:26000040, img:"sparky.png"},
+ {id:26000026, img:"bandit.png"},
+ {id:26000018, img:"darkprince.png"},
+ {id:26000032, img:"electrowizard.png"},
+ {id:26000001, img:"knight.png"},
+ {id:28000000, img:"fireball.png"},
+ {id:28000008, img:"zap.png"},
+ {id:28000002, img:"arrows.png"}
+];
+
+let deckAtual = [];
+
+function gerarDeck() {
+    const base = document.getElementById("cartaBase").value;
+    if (!base) {
+        alert("Escolha uma carta base");
+        return;
+    }
+
+    deckAtual = [];
+    deckAtual.push(parseInt(base));
+
+    const pool = cartas.filter(c => c.id != base);
+
+    while (deckAtual.length < 8) {
+        const carta = pool[Math.floor(Math.random() * pool.length)].id;
+        if (!deckAtual.includes(carta)) {
+            deckAtual.push(carta);
+        }
+    }
+
+    mostrarDeck();
+}
+
+function mostrarDeck() {
+    const div = document.getElementById("deck");
+    div.innerHTML = "";
+
+    deckAtual.forEach(id => {
+        const carta = cartas.find(c => c.id === id);
+        const img = document.createElement("img");
+        img.src = "https://api-assets.clashroyale.com/cards/300/" + carta.img;
+        img.className = "card";
+        div.appendChild(img);
+    });
+}
+
+function copiarDeck() {
+    if (deckAtual.length !== 8) {
+        alert("Gere um deck primeiro");
+        return;
+    }
+
+    const link = "https://link.clashroyale.com/deck/pt?deck=" + deckAtual.join(";");
+    window.location.href = link;
+}
+</script>
+
+</body>
+</html>
